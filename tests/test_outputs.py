@@ -73,6 +73,7 @@ def test_every_number_in_the_post_comes_from_a_result_file():
         f"{p(H['H7']['mean_power_paired'])} of the time and the unpaired test {p(H['H7']['mean_power_unpaired'])}",
         f"within {100 * H['H7']['abs_gap']['mean']:.1f} points", f"only {H['H7']['pairs_detected_80pct_paired']} of the {H['H7']['n_pairs']} pairs",
     ]
+    assert all(x["decimal_questions"] == ph["decimal_questions"] for x in raw.values())
     assert ph["share_of_decimal_questions_in_heavy_passages"] > 0.5          # "more than half of these questions"
     assert len(H["H4"]["models_below_90"]) == 3 and len(raw) == 5            # "three models", "five strongest models"
     missing = [s for s in must_contain if s not in post]
@@ -81,7 +82,7 @@ def test_every_number_in_the_post_comes_from_a_result_file():
 
 def test_post_style_rules():
     post = (ROOT / "medium_post.md").read_text()
-    body = post.split("![Cover](figures/cover.png)")[1].split("\n*Code, data")[0]
+    body = post.split("![Cover](figures/cover.png)")[1].split("\n*Code and data")[0]
     words = len(re.findall(r"[A-Za-z0-9][\w'.,%-]*", re.sub(r"!\[.*?\]\(.*?\)", "", body)))
     assert 1200 <= words <= 1500, words
     for banned in ["—", "delve", "crucial", "landscape", "game-changer", "Here's why", "?"]:

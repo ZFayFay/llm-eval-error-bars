@@ -42,9 +42,15 @@ def main():
         # "cut at the decimal point": the answer is exactly the digits before the point of a reference answer
         cut = [any(re.fullmatch(r"\$?(\d[\d,]*)\.\d+.*", a) and p.replace("$", "") == re.match(r"\$?(\d[\d,]*)\.", a).group(1) for a in r)
                for p, r in zip(pred, refs)]
+        # placebo: the answer is that integer plus or minus 1, which truncation cannot produce
+        near = [any(re.fullmatch(r"\$?(\d[\d,]*)\.\d+.*", a) and p.replace("$", "").replace(",", "").isdigit()
+                    and abs(int(p.replace("$", "").replace(",", "")) - int(re.match(r"\$?(\d[\d,]*)\.", a).group(1).replace(",", ""))) == 1 for a in r)
+                for p, r in zip(pred, refs)]
         out[m] = {"decimal_questions": int(dec.sum()), "f1_on_decimal_questions": float(f1[dec].mean()), "f1_on_other_questions": float(f1[~dec].mean()),
                   "share_of_all_answers_containing_a_period": float(sum(has_period) / len(pred)),
                   "share_of_decimal_questions_answered_with_digits_before_the_point": float(sum(c for c, d in zip(cut, dec) if d) / dec.sum()),
+                  "share_of_decimal_questions_answered_with_that_integer_plus_or_minus_1": float(sum(c for c, d in zip(near, dec) if d) / dec.sum()),
+                  "share_of_cut_answers_scored_zero": float(sum(f == 0 for f, c, d in zip(f1, cut, dec) if c and d) / max(1, sum(c for c, d in zip(cut, dec) if d))),
                   "share_of_decimal_questions_scored_zero": float((f1[dec] == 0).mean()),
                   "examples": [{"reference": refs[i], "answer": pred[i][:60], "f1": float(f1[i])} for i in list(pd.Series(dec)[dec].index[:400:50])]}
         print(m, {k: round(v, 3) for k, v in out[m].items() if isinstance(v, float)}, flush=True)
