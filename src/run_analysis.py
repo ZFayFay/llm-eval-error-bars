@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import t as student_t
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import errorbars as eb
@@ -39,13 +40,13 @@ def full_set(scores, clusters):
             np.array([eb.clustered_se(scores[:, m], clusters) for m in range(scores.shape[1])]))
 
 
-def drop_coverage(scores, clusters, size, small_sample=False, replace=True):
+def drop_coverage(scores, clusters, size, small_sample=False, replace=True, seed=SEED):
     n_c, s, q = sim.cluster_sums(scores, clusters)
-    idx = sim.draw(np.random.default_rng(SEED), len(n_c), size, N_SIMS, replace)
+    idx = sim.draw(np.random.default_rng(seed), len(n_c), size, N_SIMS, replace)
     mean, se_n, se_c, n = sim.evaluate(idx, n_c, s, q, small_sample)
     truth = scores.mean(axis=0)
     return {"naive": sim.coverage(mean, se_n, truth), "clustered": sim.coverage(mean, se_c, truth), "mean": mean, "se_n": se_n, "se_c": se_c,
-            "n": n, "idx": idx, "truth": truth}
+            "n": n, "truth": truth}
 
 
 def adjacent(truth):
@@ -90,12 +91,8 @@ def main():
         idx = sim.draw(np.random.default_rng(SEED), len(acc), n_q, N_SIMS)
         mean, se_n, _, _ = sim.evaluate(idx, np.ones(len(acc)), acc, acc**2)
         truth = acc.mean(axis=0)
-        k = np.rint(mean * n_q)
-        z = eb.Z95
-        den = 1 + z**2 / n_q
-        mid = (mean + z**2 / (2 * n_q)) / den
-        half = z * np.sqrt(mean * (1 - mean) / n_q + z**2 / (4 * n_q**2)) / den
-        return sim.coverage(mean, se_n, truth), (np.abs(mid - truth) <= half + 1e-12).mean(axis=0), mean, se_n, truth
+        lo, hi = eb.wilson(mean * n_q, n_q)
+        return sim.coverage(mean, se_n, truth), ((lo - 1e-12 <= truth) & (truth <= hi + 1e-12)).mean(axis=0), mean, se_n, truth
     gsm = {n_q: gsm_cov(n_q) for n_q in [100, N_GSM, len(acc)]}
     for i, m in enumerate(models):
         per_model[m]["gsm8k_coverage_clt"] = float(gsm[N_GSM][0][i])
@@ -118,7 +115,7 @@ def main():
         dm, dse_n, dse_c = mean[:, K:], se_n[:, K:], se_c[:, K:]
         un = np.hypot(se_c[:, a], se_c[:, b])
         delta = diff.mean(axis=0)
-        full_paired = np.array([eb.clustered_se(diff[:, k], clusters) for k in range(len(pairs))])
+        full_paired = np.array([eb.paired_se(scores[:, i], scores[:, j], clusters) for i, j in pairs])
         full_unpaired = np.array([eb.unpaired_se(eb.clustered_se(scores[:, i], clusters), eb.clustered_se(scores[:, j], clusters)) for i, j in pairs])
         g_full = len(n_c)
         pred = np.array([eb.power_two_sided(delta[k], full_paired[k] * np.sqrt(g_full / size)) for k in range(len(pairs))])
@@ -232,7 +229,7 @@ def main():
                 "sample_winner_is_true_winner": float((w == truth.argmax()).mean()), "gap_between_true_top_two": float(np.sort(truth)[-1] - np.sort(truth)[-2])}
     checks["winners_curse"] = {"drop_100_passages": winner(main_run["mean"], main_run["truth"]),
                                "gsm8k_300_questions": winner(gsm[N_GSM][2], gsm[N_GSM][4]), "gsm8k_100_questions": winner(gsm[100][2], gsm[100][4])}
-    # the same question inside a tight group: the 10 models closest to each other at the top of GSM8K after removing nothing; ranks 2 to 11 on DROP
+    # the same question without the runaway leader: DROP models ranked 2 to 11
     order = np.argsort(main_run["truth"])
     sub = order[-11:-1]
     checks["winners_curse"]["drop_ranks_2_to_11"] = winner(main_run["mean"][:, sub], main_run["truth"][sub])
@@ -242,14 +239,41 @@ def main():
     by_pas = d.groupby("passage_id").answer_has_decimal_point.agg(["mean", "size", "sum"])
     heavy = by_pas["mean"] > 0.5
     _, sn_k, sc_k = full_set(f1[~dec], pas[~dec])
-    rng = np.random.default_rng(SEED)
-    rand = []
-    for _ in range(20):                                   # remove the same number of questions at random instead
-        k = np.sort(rng.permutation(len(f1))[: int((~dec).sum())])
-        _, a_, b_ = full_set(f1[k], pas[k])
-        rand.append(b_ / a_)
-    rand = np.mean(rand, axis=0)
     top10 = np.argsort(mean_f)[-10:]
+    rng = np.random.default_rng(SEED)
+    pas_index = by_pas.index.to_numpy()
+    size_of = by_pas["size"].to_numpy()
+    dec_per_pas = by_pas["sum"].to_numpy().astype(int)
+    heavy_ids = pas_index[heavy.to_numpy()]
+    row_pos = {pid: np.where(pas == pid)[0] for pid in pas_index}
+
+    def ratio_top10(mask):
+        _, a_, b_ = full_set(f1[mask][:, top10], pas[mask])
+        return b_ / a_
+
+    # Control 1: drop the decimal-heavy passages, against dropping the same number of other passages of matched size
+    no_heavy = ratio_top10(~np.isin(pas, heavy_ids))
+    others = np.where(~heavy.to_numpy())[0]
+    matched = []
+    for _ in range(20):
+        free, pick = set(others), []
+        for sz in size_of[heavy.to_numpy()]:
+            cand = np.array(sorted(free))
+            near = cand[np.argsort(np.abs(size_of[cand] - sz), kind="stable")[:5]]      # one of the 5 closest in size, at random
+            k = int(rng.choice(near))
+            pick.append(k)
+            free.discard(k)
+        matched.append(ratio_top10(~np.isin(pas, pas_index[pick])))
+    matched = np.mean(matched, axis=0)
+    # Control 2: remove, in every passage, as many questions as it has decimal questions, chosen at random inside the passage
+    within = []
+    for _ in range(20):
+        mask = np.ones(len(pas), bool)
+        for pid, k in zip(pas_index, dec_per_pas):
+            if k:
+                mask[rng.choice(row_pos[pid], k, replace=False)] = False
+        within.append(ratio_top10(mask))
+    within = np.mean(within, axis=0)
     res["post_hoc"] = {
         "ratio_vs_score_correlation": float(np.corrcoef(mean_f, ratio)[0, 1]),
         "ratio_models_f1_below_10pct": summary(ratio[mean_f < 0.10]), "ratio_models_f1_above_40pct": summary(ratio[mean_f > 0.40]),
@@ -258,13 +282,56 @@ def main():
         "questions_per_heavy_passage": float(by_pas["size"][heavy].mean()), "questions_per_other_passage": float(by_pas["size"][~heavy].mean()),
         "top10_f1_on_decimal_questions": float(f1[dec][:, top10].mean()), "top10_f1_on_other_questions": float(f1[~dec][:, top10].mean()),
         "top10_ratio_all_questions": summary(ratio[top10]), "top10_ratio_without_decimal": summary((sc_k / sn_k)[top10]),
-        "top10_ratio_random_removal_same_count": summary(rand[top10]),
+        "top10_ratio_without_heavy_passages": summary(no_heavy), "top10_ratio_without_size_matched_passages": summary(matched),
+        "top10_ratio_same_count_removed_at_random_within_each_passage": summary(within),
+        "top10_share_of_exact_zero_scores_decimal": float((f1[dec][:, top10] == 0).mean()), "top10_share_of_exact_zero_scores_other": float((f1[~dec][:, top10] == 0).mean()),
+        "size_weighted_mean_passage_size_all": float((size_of**2).sum() / size_of.sum()),
+        "ratio_models_changed_without_decimal": {"weak_f1_below_10pct": summary((sc_k / sn_k)[mean_f < 0.10]), "strong_f1_above_40pct": summary((sc_k / sn_k)[mean_f > 0.40])},
+        "h5_drop_adjacent_correlation_without_decimal": summary([np.corrcoef(f1[~dec][:, a], f1[~dec][:, b])[0, 1] for a, b in adjacent(mean_f)]),
         "ratio_without_decimal_vs_score_correlation": float(np.corrcoef(f1[~dec].mean(axis=0), sc_k / sn_k)[0, 1]),
         "naive_coverage_top10": summary(cn[top10]), "naive_coverage_top10_without_decimal": summary(nb["naive"][top10]),
     }
     for i, m in enumerate(models):
         per_model[m]["drop_se_ratio_without_decimal"] = float((sc_k / sn_k)[i])
         per_model[m]["drop_f1_without_decimal"] = float(f1[~dec][:, i].mean())
+
+    # ---- More additions requested in review (not pre-registered)
+    seeds = list(range(10))
+    by_seed = [drop_coverage(f1, pas, G_MAIN, seed=sd) for sd in seeds]
+    strong = mean_f > 0.20
+    t_crit = lambda G: float(student_t.ppf(0.975, G - 1))
+    t_cov = {}
+    for size in [30, 100]:
+        rr = drop_coverage(f1, pas, size, small_sample=True)
+        t_cov[str(size)] = summary(sim.coverage(rr["mean"], rr["se_c"], rr["truth"], crit=t_crit(size)))
+    ib = int(np.argmax(mean_f))
+    idx0 = sim.draw(np.random.default_rng(SEED), len(acc), N_GSM, N_SIMS)
+    zero_correct = (acc[idx0].sum(axis=1) == 0).mean(axis=0)
+    eff_n = res["questions_per_simulated_drop_eval"]["median"] / ratio**2
+    res["review_additions"] = {
+        "seeds": seeds,
+        "median_naive_coverage_by_seed": [float(np.median(x["naive"])) for x in by_seed],
+        "median_clustered_coverage_by_seed": [float(np.median(x["clustered"])) for x in by_seed],
+        "min_clustered_coverage_by_seed": [float(x["clustered"].min()) for x in by_seed],
+        "models_f1_above_20pct": {"n": int(strong.sum()), "naive_coverage": summary(cn[strong]), "clustered_coverage": summary(cc[strong]), "ratio": summary(ratio[strong]),
+                                  "naive_coverage_without_decimal": summary(nb["naive"][strong]), "ratio_without_decimal": summary((sc_k / sn_k)[strong])},
+        "models_scoring_exactly_zero_share_of_questions_median": float(np.median((f1 == 0).mean(axis=0))),
+        "models_f1_below_10pct": int((mean_f < 0.10).sum()),
+        "design_effect": summary(ratio**2), "effective_questions_in_simulated_eval": summary(eff_n),
+        "effective_questions_best_model": float(eff_n[ib]), "effective_questions_median_model": float(np.median(eff_n)),
+        "clustered_coverage_with_t_and_small_sample_factor": t_cov,
+        "best_model": models[ib],
+        "best_model_interval_above_truth": float((main_run["mean"][:, ib] - eb.Z95 * main_run["se_c"][:, ib] > main_run["truth"][ib]).mean()),
+        "best_model_interval_below_truth": float((main_run["mean"][:, ib] + eb.Z95 * main_run["se_c"][:, ib] < main_run["truth"][ib]).mean()),
+        "gsm8k_share_of_evals_with_zero_correct": {m: float(zero_correct[i]) for i, m in enumerate(models) if zero_correct[i] > 0.01},
+        "gsm8k_pairs": {"coverage_paired": summary(col(pg_rows, "coverage_paired_clustered")), "mean_power_paired": float(col(pg_rows, "power_empirical_paired").mean()),
+                        "mean_power_unpaired": float(col(pg_rows, "power_empirical_unpaired").mean())},
+        "drop_pairs_wrong_sign_and_significant_max": float(col(pd_rows, "wrong_sign_and_significant").max()),
+        "models_with_drop_and_gsm8k_from_different_runs": int(sum(v["drop_file"].split("/")[0] != v["gsm8k_file"].split("/")[0] for v in log.values())),
+        "models_with_old_layout_drop_file": int(sum(v["layout"].startswith("old") for v in log.values())),
+        "exact_match_models_below_1pct": int((em.mean(axis=0) < 0.01).sum()),
+        "exact_match_clustered_coverage_models_em_above_1pct": summary(e["clustered"][em.mean(axis=0) >= 0.01]),
+    }
 
     res["checks"] = {k: v for k, v in checks.items() if not k.startswith("pairs_")}
     res["per_model"] = per_model

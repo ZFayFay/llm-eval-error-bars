@@ -53,6 +53,6 @@ def evaluate(idx, n_c, s, q, small_sample=False, chunk=200):
     return tuple(np.concatenate([p[k] for p in parts]) for k in range(4))
 
 
-def coverage(mean, se, truth):
-    """Share of simulated evals whose 95% interval contains the truth, per model."""
-    return (np.abs(mean - truth) <= Z95 * se).mean(axis=0)
+def coverage(mean, se, truth, crit=Z95):
+    """Share of simulated evals whose interval (mean plus or minus crit standard errors) contains the truth, per model."""
+    return (np.abs(mean - truth) <= crit * se).mean(axis=0)

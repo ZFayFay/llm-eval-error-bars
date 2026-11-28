@@ -34,7 +34,7 @@ def clustered_se(scores, clusters, small_sample=False):
 
 
 def paired_se(a, b, clusters=None):
-    """Equation 7 on the per-question differences a - b; clustered version if cluster labels are given."""
+    """Equation 7 on the per-question differences a - b; with cluster labels, the clustered version (Equation 4 applied to the differences)."""
     d = np.asarray(a, float) - np.asarray(b, float)
     return naive_se(d) if clusters is None else clustered_se(d, clusters)
 
@@ -51,10 +51,10 @@ def power_two_sided(delta, se, alpha=0.05):
 
 
 def wilson(k, n, conf=0.95):
-    """Wilson score interval for a proportion k / n."""
+    """Wilson score interval for a proportion k / n. k may be a number or an array; returns (low, high)."""
     z = norm.ppf(1 - (1 - conf) / 2)
-    p = k / n
+    p = np.asarray(k, float) / n
     den = 1 + z**2 / n
     mid = (p + z**2 / (2 * n)) / den
     half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / den
-    return [float(mid - half), float(mid + half)]
+    return mid - half, mid + half

@@ -6,6 +6,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.00010486577181208053,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "EleutherAI/gpt-j-6b": {
@@ -15,6 +16,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "EleutherAI/gpt-neo-2.7B": {
@@ -24,6 +26,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "HuggingFaceH4/zephyr-7b-alpha": {
@@ -33,6 +36,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "HuggingFaceH4/zephyr-7b-beta": {
@@ -42,6 +46,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "Intel/neural-chat-7b-v3-1": {
@@ -51,6 +56,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "NousResearch/Nous-Hermes-Llama2-13b": {
@@ -60,6 +66,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "Open-Orca/Mistral-7B-OpenOrca": {
@@ -69,6 +76,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "OpenAssistant/llama2-13b-orca-8k-3319": {
@@ -78,6 +86,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "Qwen/Qwen-14B": {
@@ -87,6 +96,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "Qwen/Qwen-7B": {
@@ -96,6 +106,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "WizardLM/WizardLM-13B-V1.2": {
@@ -105,6 +116,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "bigscience/bloom-7b1": {
@@ -114,6 +126,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "codellama/CodeLlama-34b-Instruct-hf": {
@@ -123,6 +136,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "databricks/dolly-v2-12b": {
@@ -132,6 +146,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "databricks/dolly-v2-7b": {
@@ -141,6 +156,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "ehartford/dolphin-2.1-mistral-7b": {
@@ -150,6 +166,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "facebook/opt-6.7b": {
@@ -159,6 +176,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "garage-bAInd/Platypus2-70B-instruct": {
@@ -168,6 +186,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0003145973154362416,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "gpt2": {
@@ -177,6 +196,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.9742030201342282,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "internlm/internlm-20b": {
@@ -186,6 +206,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "jondurbin/airoboros-l2-70b-2.1": {
@@ -195,6 +216,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "lmsys/vicuna-13b-v1.5": {
@@ -204,6 +226,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "lmsys/vicuna-33b-v1.3": {
@@ -213,6 +236,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "lmsys/vicuna-7b-v1.5": {
@@ -222,6 +246,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "meta-llama/Llama-2-13b-chat-hf": {
@@ -231,6 +256,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "meta-llama/Llama-2-13b-hf": {
@@ -240,6 +266,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "meta-llama/Llama-2-70b-chat-hf": {
@@ -249,6 +276,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "meta-llama/Llama-2-70b-hf": {
@@ -258,6 +286,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "meta-llama/Llama-2-7b-chat-hf": {
@@ -267,6 +296,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "meta-llama/Llama-2-7b-hf": {
@@ -276,6 +306,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "microsoft/phi-1_5": {
@@ -285,6 +316,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.04016359060402685,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "mistralai/Mistral-7B-Instruct-v0.1": {
@@ -294,6 +326,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "mistralai/Mistral-7B-v0.1": {
@@ -303,6 +336,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "mosaicml/mpt-7b": {
@@ -312,6 +346,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "mosaicml/mpt-7b-instruct": {
@@ -321,6 +356,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "openchat/openchat_3.5": {
@@ -330,6 +366,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "stabilityai/StableBeluga2": {
@@ -339,6 +376,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/old",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "stabilityai/stablelm-3b-4e1t": {
@@ -348,6 +386,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "teknium/OpenHermes-2.5-Mistral-7B": {
@@ -357,6 +396,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  },
  "tiiuae/falcon-40b": {
@@ -366,6 +406,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "tiiuae/falcon-40b-instruct": {
@@ -375,6 +416,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "tiiuae/falcon-7b": {
@@ -384,6 +426,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "tiiuae/falcon-7b-instruct": {
@@ -393,6 +436,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "togethercomputer/RedPajama-INCITE-7B-Base": {
@@ -402,6 +446,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": null,
   "layout": "old/new",
+  "drop_rows_not_matching_reference": 2,
   "kept": true
  },
  "upstage/SOLAR-0-70b-16bit": {
@@ -411,6 +456,7 @@
   "gsm8k_rows": 1319,
   "drop_truncated_share": 0.0003145973154362416,
   "layout": "new/new",
+  "drop_rows_not_matching_reference": 0,
   "kept": true
  }
 }

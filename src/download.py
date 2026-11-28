@@ -1,11 +1,13 @@
 """Download per-question DROP and GSM8K results for the models in data/models.json and keep only ids and scores.
 
-The raw files hold full prompts and token ids (about 50 MB per model for DROP). Each is read, reduced and deleted.
+The raw files hold full prompts and token ids (about 50 MB per model for DROP). Each is read and deleted; a small per-model cache of ids
+and scores stays in data/raw/ (not in git) so the script can resume.
 Output: data/drop_scores.parquet (one row per question, f1 and em per model), data/gsm8k_scores.parquet, data/download_log.json.
 Usage: python src/download.py
 """
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -73,12 +75,18 @@ def main():
     gref = gsm[models[0]]["gsm_id"]
 
     def aligned(m):
+        """Same rows in the same order as the reference file. Logs how many DROP rows differ in question id or text."""
         ids = drop[m]["drop_id"]
         if len(ids) != len(ref) or gsm[m]["gsm_id"] != gref:
+            log[m]["drop_rows_not_matching_reference"] = None
             return False
         if drop[m]["layout"].startswith("new"):
-            return ids == ref
-        return sum(a.strip() == b for a, b in zip(ids, ref_text)) >= len(ref) - 2    # two ids are missing from the public DROP file
+            bad = sum(a != b for a, b in zip(ids, ref))
+        else:
+            bad = sum(a.strip() != b for a, b in zip(ids, ref_text))
+        log[m]["drop_rows_not_matching_reference"] = bad
+        # up to 2 text mismatches are expected: one question id is missing from the public DROP file and one is duplicated in it
+        return bad <= (0 if drop[m]["layout"].startswith("new") else 2)
 
     keep = [m for m in models if aligned(m)]
     for m in models:
@@ -86,7 +94,7 @@ def main():
 
     out = pd.DataFrame({"query_id": ref})
     out["passage_id"] = val.section_id.reindex(ref).values
-    out["answer_has_decimal_point"] = [bool(q in val.index and any(any(c.isdigit() for c in a) and "." in a for a in val.answers_spans[q]["spans"])) for q in ref]
+    out["answer_has_decimal_point"] = [bool(q in val.index and any(re.search(r"\d\.", a) for a in val.answers_spans[q]["spans"])) for q in ref]   # a digit followed by a period
     for m in keep:
         out["f1|" + m] = drop[m]["f1"]
         out["em|" + m] = drop[m]["em"]

@@ -1,0 +1,367 @@
+{
+ "01-ai/Yi-34B": {
+  "decimal_questions": 1565,
+  "f1_on_decimal_questions": 0.06176357827476038,
+  "f1_on_other_questions": 0.7559076652866642,
+  "share_of_all_answers_containing_a_period": 0.005243288590604027,
+  "share_of_decimal_questions_answered_with_digits_before_the_point": 0.7380191693290735,
+  "share_of_decimal_questions_scored_zero": 0.9303514376996805,
+  "examples": [
+   {
+    "reference": [
+     "31.7% from 25 to 44",
+     "25 to 44"
+    ],
+    "answer": "25 to 44",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "4.4",
+     "386"
+    ],
+    "answer": "4",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "9.214285714285714",
+     "9.2"
+    ],
+    "answer": "8",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "74.2",
+     "74.2"
+    ],
+    "answer": "74",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "under the age of 18",
+     "26.20%"
+    ],
+    "answer": "under the age of 18",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "92.93"
+    ],
+    "answer": "79",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "73.5",
+     "73.5"
+    ],
+    "answer": "73",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "94.2",
+     "94.2"
+    ],
+    "answer": "93",
+    "f1": 0.0
+   }
+  ]
+ },
+ "garage-bAInd/Platypus2-70B-instruct": {
+  "decimal_questions": 1565,
+  "f1_on_decimal_questions": 0.047546325878594246,
+  "f1_on_other_questions": 0.6176753230460419,
+  "share_of_all_answers_containing_a_period": 0.01153523489932886,
+  "share_of_decimal_questions_answered_with_digits_before_the_point": 0.673482428115016,
+  "share_of_decimal_questions_scored_zero": 0.9303514376996805,
+  "examples": [
+   {
+    "reference": [
+     "31.7% from 25 to 44",
+     "25 to 44"
+    ],
+    "answer": "25 to 44",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "4.4",
+     "386"
+    ],
+    "answer": "4",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "9.214285714285714",
+     "9.2"
+    ],
+    "answer": "The passage does not provide information on Tom Rathman's ya",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "74.2",
+     "74.2"
+    ],
+    "answer": "74",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "under the age of 18",
+     "26.20%"
+    ],
+    "answer": "Under the age of 18",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "92.93"
+    ],
+    "answer": "47",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "73.5",
+     "73.5"
+    ],
+    "answer": "73",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "94.2",
+     "94.2"
+    ],
+    "answer": "94",
+    "f1": 0.0
+   }
+  ]
+ },
+ "internlm/internlm-20b": {
+  "decimal_questions": 1565,
+  "f1_on_decimal_questions": 0.04583386581469648,
+  "f1_on_other_questions": 0.5716146029356417,
+  "share_of_all_answers_containing_a_period": 0.016359060402684564,
+  "share_of_decimal_questions_answered_with_digits_before_the_point": 0.4715654952076677,
+  "share_of_decimal_questions_scored_zero": 0.9463258785942492,
+  "examples": [
+   {
+    "reference": [
+     "31.7% from 25 to 44",
+     "25 to 44"
+    ],
+    "answer": "25 to 44",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "4.4",
+     "386"
+    ],
+    "answer": "6",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "9.214285714285714",
+     "9.2"
+    ],
+    "answer": "23",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "74.2",
+     "74.2"
+    ],
+    "answer": "74",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "under the age of 18",
+     "26.20%"
+    ],
+    "answer": "under the age of 18",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "92.93"
+    ],
+    "answer": "40",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "73.5",
+     "73.5"
+    ],
+    "answer": "73",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "94.2",
+     "94.2"
+    ],
+    "answer": "94",
+    "f1": 0.0
+   }
+  ]
+ },
+ "upstage/SOLAR-0-70b-16bit": {
+  "decimal_questions": 1565,
+  "f1_on_decimal_questions": 0.05409584664536741,
+  "f1_on_other_questions": 0.5575711955839919,
+  "share_of_all_answers_containing_a_period": 0.009542785234899329,
+  "share_of_decimal_questions_answered_with_digits_before_the_point": 0.6830670926517571,
+  "share_of_decimal_questions_scored_zero": 0.9303514376996805,
+  "examples": [
+   {
+    "reference": [
+     "31.7% from 25 to 44",
+     "25 to 44"
+    ],
+    "answer": "25 to 44",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "4.4",
+     "386"
+    ],
+    "answer": "4",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "9.214285714285714",
+     "9.2"
+    ],
+    "answer": "Not enough information provided",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "74.2",
+     "74.2"
+    ],
+    "answer": "74",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "under the age of 18",
+     "26.20%"
+    ],
+    "answer": "Under the age of 18",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "92.93"
+    ],
+    "answer": "47",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "73.5",
+     "73.5"
+    ],
+    "answer": "73",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "94.2",
+     "94.2"
+    ],
+    "answer": "94",
+    "f1": 0.0
+   }
+  ]
+ },
+ "Intel/neural-chat-7b-v3-1": {
+  "decimal_questions": 1565,
+  "f1_on_decimal_questions": 0.044977635782747605,
+  "f1_on_other_questions": 0.5175624137498431,
+  "share_of_all_answers_containing_a_period": 0.031145134228187918,
+  "share_of_decimal_questions_answered_with_digits_before_the_point": 0.5086261980830671,
+  "share_of_decimal_questions_scored_zero": 0.9348242811501597,
+  "examples": [
+   {
+    "reference": [
+     "31.7% from 25 to 44",
+     "25 to 44"
+    ],
+    "answer": "25 to 44",
+    "f1": 1.0
+   },
+   {
+    "reference": [
+     "4.4",
+     "386"
+    ],
+    "answer": "2",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "9.214285714285714",
+     "9.2"
+    ],
+    "answer": "Not enough information was given to determine Tom Rathman's ",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "74.2",
+     "74.2"
+    ],
+    "answer": "74",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "under the age of 18",
+     "26.20%"
+    ],
+    "answer": "Under the age of 18 is larger",
+    "f1": 0.8
+   },
+   {
+    "reference": [
+     "92.93"
+    ],
+    "answer": "40",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "73.5",
+     "73.5"
+    ],
+    "answer": "73",
+    "f1": 0.0
+   },
+   {
+    "reference": [
+     "94.2",
+     "94.2"
+    ],
+    "answer": "84",
+    "f1": 0.0
+   }
+  ]
+ }
+}
