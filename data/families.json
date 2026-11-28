@@ -1,0 +1,16 @@
+{
+ "_note": "Base model of each model, written from memory of the model cards. Used only for the related-models check on H5.",
+ "meta-llama/Llama-2-7b-hf": "llama-2", "meta-llama/Llama-2-7b-chat-hf": "llama-2", "meta-llama/Llama-2-13b-hf": "llama-2", "meta-llama/Llama-2-13b-chat-hf": "llama-2",
+ "meta-llama/Llama-2-70b-hf": "llama-2", "meta-llama/Llama-2-70b-chat-hf": "llama-2", "lmsys/vicuna-7b-v1.5": "llama-2", "lmsys/vicuna-13b-v1.5": "llama-2",
+ "NousResearch/Nous-Hermes-Llama2-13b": "llama-2", "WizardLM/WizardLM-13B-V1.2": "llama-2", "OpenAssistant/llama2-13b-orca-8k-3319": "llama-2",
+ "stabilityai/StableBeluga2": "llama-2", "garage-bAInd/Platypus2-70B-instruct": "llama-2", "upstage/SOLAR-0-70b-16bit": "llama-2",
+ "jondurbin/airoboros-l2-70b-2.1": "llama-2", "codellama/CodeLlama-34b-Instruct-hf": "llama-2",
+ "mistralai/Mistral-7B-v0.1": "mistral-7b", "mistralai/Mistral-7B-Instruct-v0.1": "mistral-7b", "HuggingFaceH4/zephyr-7b-alpha": "mistral-7b", "HuggingFaceH4/zephyr-7b-beta": "mistral-7b",
+ "Open-Orca/Mistral-7B-OpenOrca": "mistral-7b", "teknium/OpenHermes-2.5-Mistral-7B": "mistral-7b", "Intel/neural-chat-7b-v3-1": "mistral-7b",
+ "ehartford/dolphin-2.1-mistral-7b": "mistral-7b", "openchat/openchat_3.5": "mistral-7b",
+ "tiiuae/falcon-7b": "falcon", "tiiuae/falcon-7b-instruct": "falcon", "tiiuae/falcon-40b": "falcon", "tiiuae/falcon-40b-instruct": "falcon",
+ "mosaicml/mpt-7b": "mpt", "mosaicml/mpt-7b-instruct": "mpt", "databricks/dolly-v2-7b": "pythia", "databricks/dolly-v2-12b": "pythia",
+ "Qwen/Qwen-7B": "qwen", "Qwen/Qwen-14B": "qwen", "lmsys/vicuna-33b-v1.3": "llama-1", "gpt2": "gpt2", "EleutherAI/gpt-j-6b": "gpt-j", "EleutherAI/gpt-neo-2.7B": "gpt-neo",
+ "bigscience/bloom-7b1": "bloom", "facebook/opt-6.7b": "opt", "microsoft/phi-1_5": "phi", "togethercomputer/RedPajama-INCITE-7B-Base": "redpajama",
+ "stabilityai/stablelm-3b-4e1t": "stablelm", "internlm/internlm-20b": "internlm", "01-ai/Yi-34B": "yi"
+}

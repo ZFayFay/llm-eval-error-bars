@@ -1,0 +1,38 @@
+{
+ "drop_100_passages": {
+  "mean_excess_of_winner": 0.002025266824249262,
+  "boot95": [
+   0.000591027996813932,
+   0.0034710632432602005
+  ],
+  "sample_winner_is_true_winner": 1.0,
+  "gap_between_true_top_two": 0.10249711588883059
+ },
+ "gsm8k_300_questions": {
+  "mean_excess_of_winner": 0.005422030578721215,
+  "boot95": [
+   0.004163379706848582,
+   0.006595918751579439
+  ],
+  "sample_winner_is_true_winner": 0.933,
+  "gap_between_true_top_two": 0.04927975739196366
+ },
+ "gsm8k_100_questions": {
+  "mean_excess_of_winner": 0.021959177407126575,
+  "boot95": [
+   0.019972481804397237,
+   0.02396434486353294
+  ],
+  "sample_winner_is_true_winner": 0.779,
+  "gap_between_true_top_two": 0.04927975739196366
+ },
+ "drop_ranks_2_to_11": {
+  "mean_excess_of_winner": 0.0032208967375859025,
+  "boot95": [
+   0.0019300726556271495,
+   0.004509989013155724
+  ],
+  "sample_winner_is_true_winner": 0.943,
+  "gap_between_true_top_two": 0.015394861038280139
+ }
+}
