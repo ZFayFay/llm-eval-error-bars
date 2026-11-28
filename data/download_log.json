@@ -1,0 +1,416 @@
+{
+ "01-ai/Yi-34B": {
+  "drop_file": "2023-11-08T19-46-38.378007/details_harness|drop|3_2023-11-08T19-46-38.378007.parquet",
+  "gsm8k_file": "2023-11-08T19-46-38.378007/details_harness|gsm8k|5_2023-11-08T19-46-38.378007.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.024748322147651006,
+  "layout": "new/new",
+  "kept": true
+ },
+ "EleutherAI/gpt-j-6b": {
+  "drop_file": "2023-09-08T17-46-12.907701/details_harness|drop|3_2023-09-08T17-46-12.907701.parquet",
+  "gsm8k_file": "2023-12-03T16-52-26.173919/details_harness|gsm8k|5_2023-12-03T16-52-26.173919.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "EleutherAI/gpt-neo-2.7B": {
+  "drop_file": "2023-09-16T18-17-27.118418/details_harness|drop|3_2023-09-16T18-17-27.118418.parquet",
+  "gsm8k_file": "2023-09-16T18-17-27.118418/details_harness|gsm8k|5_2023-09-16T18-17-27.118418.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "HuggingFaceH4/zephyr-7b-alpha": {
+  "drop_file": "2023-10-24T23-49-05.604326/details_harness|drop|3_2023-10-24T23-49-05.604326.parquet",
+  "gsm8k_file": "2023-10-24T23-49-05.604326/details_harness|gsm8k|5_2023-10-24T23-49-05.604326.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "HuggingFaceH4/zephyr-7b-beta": {
+  "drop_file": "2023-11-18T22-22-30.225929/details_harness|drop|3_2023-11-18T22-22-30.225929.parquet",
+  "gsm8k_file": "2023-12-04T23-27-56.473641/details_harness|gsm8k|5_2023-12-04T23-27-56.473641.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "Intel/neural-chat-7b-v3-1": {
+  "drop_file": "2023-11-18T15-42-45.444313/details_harness|drop|3_2023-11-18T15-42-45.444313.parquet",
+  "gsm8k_file": "2023-11-18T15-42-45.444313/details_harness|gsm8k|5_2023-11-18T15-42-45.444313.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "NousResearch/Nous-Hermes-Llama2-13b": {
+  "drop_file": "2023-10-21T23-27-15.868927/details_harness|drop|3_2023-10-21T23-27-15.868927.parquet",
+  "gsm8k_file": "2023-10-21T23-27-15.868927/details_harness|gsm8k|5_2023-10-21T23-27-15.868927.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "Open-Orca/Mistral-7B-OpenOrca": {
+  "drop_file": "2023-10-29T06-22-53.674218/details_harness|drop|3_2023-10-29T06-22-53.674218.parquet",
+  "gsm8k_file": "2023-10-29T06-22-53.674218/details_harness|gsm8k|5_2023-10-29T06-22-53.674218.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "OpenAssistant/llama2-13b-orca-8k-3319": {
+  "drop_file": "2023-10-19T09-37-05.639025/details_harness|drop|3_2023-10-19T09-37-05.639025.parquet",
+  "gsm8k_file": "2023-10-19T09-37-05.639025/details_harness|gsm8k|5_2023-10-19T09-37-05.639025.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "Qwen/Qwen-14B": {
+  "drop_file": "2023-11-15T04-46-20.928178/details_harness|drop|3_2023-11-15T04-46-20.928178.parquet",
+  "gsm8k_file": "2023-11-15T04-46-20.928178/details_harness|gsm8k|5_2023-11-15T04-46-20.928178.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "Qwen/Qwen-7B": {
+  "drop_file": "2023-11-15T05-40-30.047401/details_harness|drop|3_2023-11-15T05-40-30.047401.parquet",
+  "gsm8k_file": "2023-11-15T05-40-30.047401/details_harness|gsm8k|5_2023-11-15T05-40-30.047401.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "WizardLM/WizardLM-13B-V1.2": {
+  "drop_file": "2023-10-18T23-07-01.737511/details_harness|drop|3_2023-10-18T23-07-01.737511.parquet",
+  "gsm8k_file": "2023-10-18T23-07-01.737511/details_harness|gsm8k|5_2023-10-18T23-07-01.737511.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "bigscience/bloom-7b1": {
+  "drop_file": "2023-10-19T04-28-54.166367/details_harness|drop|3_2023-10-19T04-28-54.166367.parquet",
+  "gsm8k_file": "2023-12-04T13-10-02.911977/details_harness|gsm8k|5_2023-12-04T13-10-02.911977.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "codellama/CodeLlama-34b-Instruct-hf": {
+  "drop_file": "2023-11-07T04-11-54.628433/details_harness|drop|3_2023-11-07T04-11-54.628433.parquet",
+  "gsm8k_file": "2023-12-10T07-31-59.292506/details_harness|gsm8k|5_2023-12-10T07-31-59.292506.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "databricks/dolly-v2-12b": {
+  "drop_file": "2023-09-23T05-02-42.236847/details_harness|drop|3_2023-09-23T05-02-42.236847.parquet",
+  "gsm8k_file": "2023-09-23T05-02-42.236847/details_harness|gsm8k|5_2023-09-23T05-02-42.236847.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "databricks/dolly-v2-7b": {
+  "drop_file": "2023-10-15T13-27-34.576106/details_harness|drop|3_2023-10-15T13-27-34.576106.parquet",
+  "gsm8k_file": "2023-10-15T13-27-34.576106/details_harness|gsm8k|5_2023-10-15T13-27-34.576106.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "ehartford/dolphin-2.1-mistral-7b": {
+  "drop_file": "2023-10-28T06-17-12.096857/details_harness|drop|3_2023-10-28T06-17-12.096857.parquet",
+  "gsm8k_file": "2023-10-28T06-17-12.096857/details_harness|gsm8k|5_2023-10-28T06-17-12.096857.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "facebook/opt-6.7b": {
+  "drop_file": "2023-10-17T21-53-46.155351/details_harness|drop|3_2023-10-17T21-53-46.155351.parquet",
+  "gsm8k_file": "2023-10-17T21-53-46.155351/details_harness|gsm8k|5_2023-10-17T21-53-46.155351.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "garage-bAInd/Platypus2-70B-instruct": {
+  "drop_file": "2023-11-09T00-36-31.182871/details_harness|drop|3_2023-11-09T00-36-31.182871.parquet",
+  "gsm8k_file": "2023-11-09T00-36-31.182871/details_harness|gsm8k|5_2023-11-09T00-36-31.182871.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.1050755033557047,
+  "layout": "new/new",
+  "kept": true
+ },
+ "gpt2": {
+  "drop_file": "2023-11-21T18-07-07.067275/details_harness|drop|3_2023-11-21T18-07-07.067275.parquet",
+  "gsm8k_file": "2024-03-23T06-18-16.565546/details_harness|gsm8k|5_2024-03-23T06-18-16.565546.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 402.3602139261745,
+  "layout": "new/new",
+  "kept": true
+ },
+ "internlm/internlm-20b": {
+  "drop_file": "2023-11-08T17-07-38.003322/details_harness|drop|3_2023-11-08T17-07-38.003322.parquet",
+  "gsm8k_file": "2023-11-08T17-07-38.003322/details_harness|gsm8k|5_2023-11-08T17-07-38.003322.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "jondurbin/airoboros-l2-70b-2.1": {
+  "drop_file": "2023-10-22T02-46-34.884332/details_harness|drop|3_2023-10-22T02-46-34.884332.parquet",
+  "gsm8k_file": "2023-10-22T02-46-34.884332/details_harness|gsm8k|5_2023-10-22T02-46-34.884332.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "lmsys/vicuna-13b-v1.5": {
+  "drop_file": "2023-10-15T01-22-33.237446/details_harness|drop|3_2023-10-15T01-22-33.237446.parquet",
+  "gsm8k_file": "2023-10-15T01-22-33.237446/details_harness|gsm8k|5_2023-10-15T01-22-33.237446.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "lmsys/vicuna-33b-v1.3": {
+  "drop_file": "2023-09-17T00-50-29.265762/details_harness|drop|3_2023-09-17T00-50-29.265762.parquet",
+  "gsm8k_file": "2023-09-17T00-50-29.265762/details_harness|gsm8k|5_2023-09-17T00-50-29.265762.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "lmsys/vicuna-7b-v1.5": {
+  "drop_file": "2023-10-21T21-05-37.153515/details_harness|drop|3_2023-10-21T21-05-37.153515.parquet",
+  "gsm8k_file": "2023-10-21T21-05-37.153515/details_harness|gsm8k|5_2023-10-21T21-05-37.153515.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "meta-llama/Llama-2-13b-chat-hf": {
+  "drop_file": "2023-10-14T19-39-26.636545/details_harness|drop|3_2023-10-14T19-39-26.636545.parquet",
+  "gsm8k_file": "2023-10-14T19-39-26.636545/details_harness|gsm8k|5_2023-10-14T19-39-26.636545.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "meta-llama/Llama-2-13b-hf": {
+  "drop_file": "2023-10-14T23-00-26.644553/details_harness|drop|3_2023-10-14T23-00-26.644553.parquet",
+  "gsm8k_file": "2023-12-02T13-11-49.394544/details_harness|gsm8k|5_2023-12-02T13-11-49.394544.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "meta-llama/Llama-2-70b-chat-hf": {
+  "drop_file": "2023-10-17T05-07-42.486452/details_harness|drop|3_2023-10-17T05-07-42.486452.parquet",
+  "gsm8k_file": "2023-10-17T05-07-42.486452/details_harness|gsm8k|5_2023-10-17T05-07-42.486452.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "meta-llama/Llama-2-70b-hf": {
+  "drop_file": "2023-09-18T06-46-44.905361/details_harness|drop|3_2023-09-18T06-46-44.905361.parquet",
+  "gsm8k_file": "2023-12-03T01-14-42.713769/details_harness|gsm8k|5_2023-12-03T01-14-42.713769.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "meta-llama/Llama-2-7b-chat-hf": {
+  "drop_file": "2023-10-15T02-34-15.484281/details_harness|drop|3_2023-10-15T02-34-15.484281.parquet",
+  "gsm8k_file": "2023-10-15T02-34-15.484281/details_harness|gsm8k|5_2023-10-15T02-34-15.484281.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "meta-llama/Llama-2-7b-hf": {
+  "drop_file": "2023-09-20T14-39-46.791628/details_harness|drop|3_2023-09-20T14-39-46.791628.parquet",
+  "gsm8k_file": "2023-12-02T13-00-54.924067/details_harness|gsm8k|5_2023-12-02T13-00-54.924067.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "microsoft/phi-1_5": {
+  "drop_file": "2023-11-06T13-16-44.433412/details_harness|drop|3_2023-11-06T13-16-44.433412.parquet",
+  "gsm8k_file": "2023-11-06T13-16-44.433412/details_harness|gsm8k|5_2023-11-06T13-16-44.433412.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 12.135906040268456,
+  "layout": "new/new",
+  "kept": true
+ },
+ "mistralai/Mistral-7B-Instruct-v0.1": {
+  "drop_file": "2023-10-24T09-43-48.997990/details_harness|drop|3_2023-10-24T09-43-48.997990.parquet",
+  "gsm8k_file": "2023-10-24T09-43-48.997990/details_harness|gsm8k|5_2023-10-24T09-43-48.997990.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "mistralai/Mistral-7B-v0.1": {
+  "drop_file": "2023-10-26T01-29-53.089924/details_harness|drop|3_2023-10-26T01-29-53.089924.parquet",
+  "gsm8k_file": "2023-12-02T13-02-14.153054/details_harness|gsm8k|5_2023-12-02T13-02-14.153054.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "mosaicml/mpt-7b": {
+  "drop_file": "2023-09-23T17-09-43.658606/details_harness|drop|3_2023-09-23T17-09-43.658606.parquet",
+  "gsm8k_file": "2023-09-23T17-09-43.658606/details_harness|gsm8k|5_2023-09-23T17-09-43.658606.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "mosaicml/mpt-7b-instruct": {
+  "drop_file": "2023-09-23T07-03-23.990596/details_harness|drop|3_2023-09-23T07-03-23.990596.parquet",
+  "gsm8k_file": "2023-09-23T07-03-23.990596/details_harness|gsm8k|5_2023-09-23T07-03-23.990596.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "openchat/openchat_3.5": {
+  "drop_file": "2023-11-19T10-30-18.054013/details_harness|drop|3_2023-11-19T10-30-18.054013.parquet",
+  "gsm8k_file": "2023-11-19T10-30-18.054013/details_harness|gsm8k|5_2023-11-19T10-30-18.054013.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "stabilityai/StableBeluga2": {
+  "drop_file": "2023-10-15T10-41-03.838240/details_harness|drop|3_2023-10-15T10-41-03.838240.parquet",
+  "gsm8k_file": "2023-10-15T10-41-03.838240/details_harness|gsm8k|5_2023-10-15T10-41-03.838240.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/old",
+  "kept": true
+ },
+ "stabilityai/stablelm-3b-4e1t": {
+  "drop_file": "2023-11-08T16-27-49.205374/details_harness|drop|3_2023-11-08T16-27-49.205374.parquet",
+  "gsm8k_file": "2023-11-08T16-27-49.205374/details_harness|gsm8k|5_2023-11-08T16-27-49.205374.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "teknium/OpenHermes-2.5-Mistral-7B": {
+  "drop_file": "2023-11-20T08-19-51.425757/details_harness|drop|3_2023-11-20T08-19-51.425757.parquet",
+  "gsm8k_file": "2023-11-20T08-19-51.425757/details_harness|gsm8k|5_2023-11-20T08-19-51.425757.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.0,
+  "layout": "new/new",
+  "kept": true
+ },
+ "tiiuae/falcon-40b": {
+  "drop_file": "2023-09-08T21-43-04.856041/details_harness|drop|3_2023-09-08T21-43-04.856041.parquet",
+  "gsm8k_file": "2023-12-03T19-45-58.201621/details_harness|gsm8k|5_2023-12-03T19-45-58.201621.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "tiiuae/falcon-40b-instruct": {
+  "drop_file": "2023-10-15T21-54-31.012081/details_harness|drop|3_2023-10-15T21-54-31.012081.parquet",
+  "gsm8k_file": "2023-12-03T19-30-05.245215/details_harness|gsm8k|5_2023-12-03T19-30-05.245215.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "tiiuae/falcon-7b": {
+  "drop_file": "2023-09-17T10-06-45.584443/details_harness|drop|3_2023-09-17T10-06-45.584443.parquet",
+  "gsm8k_file": "2023-12-03T17-58-16.188347/details_harness|gsm8k|5_2023-12-03T17-58-16.188347.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "tiiuae/falcon-7b-instruct": {
+  "drop_file": "2023-10-26T00-21-45.676219/details_harness|drop|3_2023-10-26T00-21-45.676219.parquet",
+  "gsm8k_file": "2023-12-03T18-01-45.204079/details_harness|gsm8k|5_2023-12-03T18-01-45.204079.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "togethercomputer/RedPajama-INCITE-7B-Base": {
+  "drop_file": "2023-09-08T17-48-19.912039/details_harness|drop|3_2023-09-08T17-48-19.912039.parquet",
+  "gsm8k_file": "2023-12-03T17-07-01.486830/details_harness|gsm8k|5_2023-12-03T17-07-01.486830.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": null,
+  "layout": "old/new",
+  "kept": true
+ },
+ "upstage/SOLAR-0-70b-16bit": {
+  "drop_file": "2023-11-07T01-00-47.965413/details_harness|drop|3_2023-11-07T01-00-47.965413.parquet",
+  "gsm8k_file": "2023-11-07T01-00-47.965413/details_harness|gsm8k|5_2023-11-07T01-00-47.965413.parquet",
+  "drop_rows": 9536,
+  "gsm8k_rows": 1319,
+  "drop_truncated_share": 0.1050755033557047,
+  "layout": "new/new",
+  "kept": true
+ }
+}
