@@ -27,7 +27,7 @@ def fetch(model, path, keys):
     if "metrics" in cols:
         d = pd.read_parquet(tmp, columns=["example", "metrics", "truncated"])
         scores = {k: [float(x[k]) for x in d.metrics] for k in keys}
-        trunc = float(d.truncated.map(lambda t: int(t[0])).mean())
+        trunc = float(d.truncated.map(lambda t: int(t[0]) > 0).mean())      # share of prompts with any truncation
         ids = d.example.tolist()
     else:                                   # older layout: one text column per metric, no question id
         d = pd.read_parquet(tmp, columns=keys + ["truncated"] + [c for c in ["question", "example"] if c in cols][:1])

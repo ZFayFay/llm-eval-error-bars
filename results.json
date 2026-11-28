@@ -16,8 +16,8 @@
   },
   "gsm8k_questions": 1319,
   "answer_has_decimal_point_share": 0.1641321447299423,
-  "truncated_prompt_share_mean": 29.623644235378716,
-  "truncated_prompt_share_max": 402.3602139261745,
+  "truncated_prompt_share_mean": 0.0725071907957814,
+  "truncated_prompt_share_max": 0.9742030201342282,
   "models_with_truncation_flag": 14
  },
  "questions_per_simulated_drop_eval": {

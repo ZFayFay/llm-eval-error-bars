@@ -4,7 +4,7 @@
   "gsm8k_file": "2023-11-08T19-46-38.378007/details_harness|gsm8k|5_2023-11-08T19-46-38.378007.parquet",
   "drop_rows": 9536,
   "gsm8k_rows": 1319,
-  "drop_truncated_share": 0.024748322147651006,
+  "drop_truncated_share": 0.00010486577181208053,
   "layout": "new/new",
   "kept": true
  },
@@ -166,7 +166,7 @@
   "gsm8k_file": "2023-11-09T00-36-31.182871/details_harness|gsm8k|5_2023-11-09T00-36-31.182871.parquet",
   "drop_rows": 9536,
   "gsm8k_rows": 1319,
-  "drop_truncated_share": 0.1050755033557047,
+  "drop_truncated_share": 0.0003145973154362416,
   "layout": "new/new",
   "kept": true
  },
@@ -175,7 +175,7 @@
   "gsm8k_file": "2024-03-23T06-18-16.565546/details_harness|gsm8k|5_2024-03-23T06-18-16.565546.parquet",
   "drop_rows": 9536,
   "gsm8k_rows": 1319,
-  "drop_truncated_share": 402.3602139261745,
+  "drop_truncated_share": 0.9742030201342282,
   "layout": "new/new",
   "kept": true
  },
@@ -283,7 +283,7 @@
   "gsm8k_file": "2023-11-06T13-16-44.433412/details_harness|gsm8k|5_2023-11-06T13-16-44.433412.parquet",
   "drop_rows": 9536,
   "gsm8k_rows": 1319,
-  "drop_truncated_share": 12.135906040268456,
+  "drop_truncated_share": 0.04016359060402685,
   "layout": "new/new",
   "kept": true
  },
@@ -409,7 +409,7 @@
   "gsm8k_file": "2023-11-07T01-00-47.965413/details_harness|gsm8k|5_2023-11-07T01-00-47.965413.parquet",
   "drop_rows": 9536,
   "gsm8k_rows": 1319,
-  "drop_truncated_share": 0.1050755033557047,
+  "drop_truncated_share": 0.0003145973154362416,
   "layout": "new/new",
   "kept": true
  }
